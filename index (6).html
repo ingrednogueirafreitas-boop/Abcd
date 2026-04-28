@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🚀 APRENDER COM ISADORA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 40%, #0a0f2a, #020617);
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    color: white;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,242,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,242,255,.12) 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 680px;
+}
+
+.neon-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.neon-header h1 {
+    font-size: 1.8rem;
+    color: #00f2ff;
+    text-shadow: 0 0 10px cyan;
+}
+
+.sub-text {
+    color: #9bc5ff;
+    font-size: .85rem;
+}
+
+.game-card {
+    background: rgba(8, 12, 35, .75);
+    border-radius: 40px;
+    padding: 28px 20px 34px;
+    border: 2px solid rgba(0,242,255,.6);
+    box-shadow: 0 0 35px rgba(0,242,255,.25);
+}
+
+.screen {
+    display: none;
+    text-align: center;
+}
+
+.screen.active {
+    display: block;
+}
+
+.futuristic-btn,
+#next-btn {
+    background: linear-gradient(90deg, #00c9ff, #b000ff);
+    border: none;
+    padding: 16px 30px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #005f99;
+}
+
+.futuristic-btn:active,
+#next-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #005f99;
+}
+
+.hologram-area {
+    background: rgba(0,30,55,.6);
+    border-radius: 40px;
+    padding: 18px;
+    border: 1px solid cyan;
+    margin: 15px 0;
+}
+
+.visual-emoji {
+    font-size: 120px;
+}
+
+.word-future {
+    font-size: 2.3rem;
+    font-weight: bold;
+    letter-spacing: 10px;
+    background: #010a1acc;
+    padding: 16px;
+    border-radius: 35px;
+    color: #0ff;
+    margin: 18px 0;
+    border: 1px solid #0ff;
+}
+
+.letters-future {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.letter-neon {
+    width: 90px;
+    height: 90px;
+    background: #0d142f;
+    border: 3px solid #0ff;
+    border-radius: 25px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #0ff;
+    cursor: pointer;
+    box-shadow: 0 0 10px cyan;
+}
+
+.letter-neon.correct {
+    background: #00cc8844;
+    border-color: #2eff8e;
+    color: #bfffc2;
+}
+
+.letter-neon.wrong {
+    background: #ff2d7544;
+    border-color: #ff4d8a;
+    color: #ffbfcf;
+    animation: shake .3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+    100% { transform: translateX(0); }
+}
+
+#feedback {
+    background: #010f1eaa;
+    border-radius: 30px;
+    padding: 12px;
+    font-size: 1.3rem;
+    color: #fff0b5;
+    margin: 15px 0;
+}
+
+#next-btn {
+    display: none;
+    margin: 10px auto 0;
+    background: linear-gradient(90deg, #ff2d75, #ff9100);
+}
+
+.progress-future {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #02101edd;
+    padding: 8px 14px;
+    border-radius: 40px;
+    margin-bottom: 20px;
+}
+
+.progress-future span {
+    color: #0ff;
+    font-weight: bold;
+}
+
+.bar-bg {
+    flex: 1;
+    height: 14px;
+    background: #1a2c44;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #0ff, #f0f);
+    transition: width .3s;
+}
+
+.celeb {
+    font-size: 85px;
+}
+
+.end-screen h2 {
+    color: #ffd966;
+    font-size: 2rem;
+}
+
+@media (max-width: 480px) {
+    .word-future {
+        font-size: 1.8rem;
+        letter-spacing: 6px;
+    }
+
+    .letter-neon {
+        width: 78px;
+        height: 78px;
+        font-size: 2.4rem;
+    }
+
+    .visual-emoji {
+        font-size: 95px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="neon-header">
+        <h1>✨ VAMOS APRENDER ISADORA! ✨</h1>
+        <div class="sub-text">⚡ JOGO FUTURISTA DAS LETRAS ⚡</div>
+    </div>
+
+    <div class="game-card">
+
+        <div id="screen-start" class="screen active">
+            <div style="font-size:70px; margin:10px;">🪐🌀🔊</div>
+            <p style="color:#b8f2ff; font-size:1.3rem;">
+                Olá, Isadora!<br>
+                Encontre a PRIMEIRA LETRA da imagem!
+            </p>
+
+            <div style="margin:30px 0;">
+                <button id="start-btn" class="futuristic-btn">🚀 COMEÇAR</button>
+            </div>
+
+            <p style="color:#9ad7ff; font-size:.85rem;">
+                🔊 Toque nos botões e escute os sons!
+            </p>
+        </div>
+
+        <div id="screen-game" class="screen">
+            <div class="progress-future">
+                <span>📡</span>
+                <div class="bar-bg">
+                    <div id="progress-fill"></div>
+                </div>
+                <span id="counter-text">1/10</span>
+            </div>
+
+            <div class="hologram-area">
+                <div id="visual-emoji" class="visual-emoji">🍎</div>
+            </div>
+
+            <div id="word-blank" class="word-future">_ AÇÃ</div>
+
+            <div id="letters-area" class="letters-future"></div>
+
+            <div id="feedback">💡 Qual letra começa?</div>
+
+            <button id="next-btn">⏩ PRÓXIMA</button>
+        </div>
+
+        <div id="screen-end" class="screen end-screen">
+            <div class="celeb">🏆🚀🏅</div>
+            <h2>PARABÉNS, ISADORA!</h2>
+            <p style="font-size:1.4rem; color:#0ff; margin:15px 0;">
+                Você completou a missão!
+            </p>
+            <div style="font-size:50px;">🌈🎉🌟</div>
+            <button id="restart-btn" class="futuristic-btn" style="margin-top:20px;">
+                🔄 JOGAR NOVAMENTE
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const wordsData = [
+        { emoji: "🍎", word: "MAÇÃ", letter: "M" },
+        { emoji: "🐘", word: "ELEFANTE", letter: "E" },
+        { emoji: "🏠", word: "CASA", letter: "C" },
+        { emoji: "🐱", word: "GATO", letter: "G" },
+        { emoji: "☀️", word: "SOL", letter: "S" },
+        { emoji: "⚽", word: "BOLA", letter: "B" },
+        { emoji: "🍦", word: "SORVETE", letter: "S" },
+        { emoji: "🐶", word: "CÃO", letter: "C" },
+        { emoji: "🦋", word: "BORBOLETA", letter: "B" },
+        { emoji: "🎈", word: "BALÃO", letter: "B" }
+    ];
+
+    let currentLevel = 0;
+    let answeredCorrectly = false;
+    const synth = window.speechSynthesis;
+
+    const screenStart = document.getElementById("screen-start");
+    const screenGame = document.getElementById("screen-game");
+    const screenEnd = document.getElementById("screen-end");
+
+    const startBtn = document.getElementById("start-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    const visualEmoji = document.getElementById("visual-emoji");
+    const wordBlank = document.getElementById("word-blank");
+    const lettersArea = document.getElementById("letters-area");
+    const feedback = document.getElementById("feedback");
+    const progressFill = document.getElementById("progress-fill");
+    const counterText = document.getElementById("counter-text");
+
+    function speakMessage(text) {
+        if (!synth) return;
+
+        try {
+            synth.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "pt-BR";
+            utterance.rate = 0.9;
+            utterance.pitch = 1.05;
+            utterance.volume = 1;
+
+            const voices = synth.getVoices();
+            const ptVoice = voices.find(v => v.lang === "pt-BR");
+
+            if (ptVoice) {
+                utterance.voice = ptVoice;
+            }
+
+            synth.speak(utterance);
+        } catch (error) {
+            console.log("Erro na fala:", error);
+        }
+    }
+
+    function showScreen(screen) {
+        screenStart.classList.remove("active");
+        screenGame.classList.remove("active");
+        screenEnd.classList.remove("active");
+        screen.classList.add("active");
+    }
+
+    function getRandomLetters(correctLetter) {
+        const alphabet = ["A", "B", "C", "D", "E", "F", "G", "M", "N", "P", "R", "S", "T", "V", "L"];
+        const set = new Set();
+
+        set.add(correctLetter);
+
+        while (set.size < 3) {
+            const randomLetter = alphabet[Math.floor(Math.random() * alphabet.length)];
+            set.add(randomLetter);
+        }
+
+        return Array.from(set).sort(() => Math.random() - 0.5);
+    }
+
+    function renderLevel() {
+        const item = wordsData[currentLevel];
+
+        answeredCorrectly = false;
+
+        visualEmoji.innerHTML = item.emoji;
+        wordBlank.innerHTML = "_ " + item.word.substring(1);
+        feedback.innerHTML = "🔍 Escolha a LETRA INICIAL!";
+        feedback.style.color = "#fff0b5";
+
+        nextBtn.style.display = "none";
+
+        const percent = (currentLevel / wordsData.length) * 100;
+        progressFill.style.width = percent + "%";
+        counterText.innerHTML = `${currentLevel + 1}/${wordsData.length}`;
+
+        lettersArea.innerHTML = "";
+
+        const letters = getRandomLetters(item.letter);
+
+        letters.forEach(letter => {
+            const button = document.createElement("button");
+            button.className = "letter-neon";
+            button.innerText = letter;
+
+            button.addEventListener("click", function () {
+                checkAnswer(letter, item.letter, button);
+            });
+
+            lettersArea.appendChild(button);
+        });
+    }
+
+    function checkAnswer(selected, correct, button) {
+        if (answeredCorrectly) return;
+
+        const item = wordsData[currentLevel];
+
+        if (selected === correct) {
+            answeredCorrectly = true;
+
+            button.classList.add("correct");
+
+            wordBlank.innerHTML = item.word;
+            feedback.innerHTML = "🎉 ACERTOU, ISADORA! ✨";
+            feedback.style.color = "#aaffdd";
+
+            const allButtons = document.querySelectorAll(".letter-neon");
+
+            allButtons.forEach(btn => {
+                if (btn !== button) {
+                    btn.disabled = true;
+                    btn.style.opacity = "0.5";
+                }
+            });
+
+            nextBtn.style.display = "inline-block";
+
+            speakMessage(`${item.word}. A primeira letra é ${correct}. Muito bem, Isadora!`);
+
+        } else {
+            button.classList.add("wrong");
+
+            feedback.innerHTML = "❌ Não é essa! Tente outra!";
+            feedback.style.color = "#ffbcbc";
+
+            speakMessage(`A letra ${selected} não é a primeira. Tente outra.`);
+
+            setTimeout(() => {
+                button.classList.remove("wrong");
+            }, 700);
+        }
+    }
+
+    function nextLevel() {
+        if (!answeredCorrectly) {
+            feedback.innerHTML = "🔔 Primeiro acerte a letra atual!";
+            speakMessage("Primeiro acerte a letra atual.");
+            return;
+        }
+
+        if (currentLevel < wordsData.length - 1) {
+            currentLevel++;
+            renderLevel();
+            speakMessage("Próxima figura. Qual é a primeira letra?");
+        } else {
+            finishGame();
+        }
+    }
+
+    function finishGame() {
+        progressFill.style.width = "100%";
+        showScreen(screenEnd);
+        speakMessage("Parabéns, Isadora! Você completou a missão!");
+    }
+
+    function startGame() {
+        currentLevel = 0;
+        showScreen(screenGame);
+        renderLevel();
+        speakMessage("Vamos começar! Olhe a figura e clique na primeira letra.");
+    }
+
+    function restartGame() {
+        if (synth) synth.cancel();
+
+        currentLevel = 0;
+        answeredCorrectly = false;
+        showScreen(screenStart);
+    }
+
+    startBtn.addEventListener("click", startGame);
+    nextBtn.addEventListener("click", nextLevel);
+    restartBtn.addEventListener("click", restartGame);
+
+});
+</script>
+
+</body>
+</html>
